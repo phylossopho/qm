@@ -1,0 +1,36 @@
+/* Ruta: css/01-settings/_variables.css */
+:root {
+  --font-heading: 'Cinzel', 'Georgia', serif;
+  --font-body: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --font-scale: 1;
+  --text-xs: calc(0.75rem * var(--font-scale));
+  --text-sm: calc(0.875rem * var(--font-scale));
+  --text-base: calc(1rem * var(--font-scale));
+  --text-lg: calc(1.125rem * var(--font-scale));
+  --text-xl: calc(1.45rem * var(--font-scale));
+  --text-2xl: calc(2rem * var(--font-scale));
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-full: 9999px;
+
+  --anim-speed: 1;
+  --transition-fast: calc(0.16s / var(--anim-speed)) ease;
+  --transition-base: calc(0.26s / var(--anim-speed)) ease;
+
+  --z-header: 20;
+  --z-fab: 30;
+  --z-drawer: 45;
+  --z-modal: 60;
+}

@@ -1,0 +1,19 @@
+/* css/main.css - Punto de entrada único del sistema de diseño RPG */
+@layer settings, generic, elements, objects, components, utilities;
+
+@import url("./01-settings/_variables.css") layer(settings);
+@import url("./01-settings/_themes.css") layer(settings);
+@import url("./03-generic/_reset.css") layer(generic);
+@import url("./04-elements/_base.css") layer(elements);
+@import url("./05-objects/_containers.css") layer(objects);
+@import url("./06-components/_header.css") layer(components);
+@import url("./06-components/_buttons.css") layer(components);
+@import url("./06-components/_cards.css") layer(components);
+@import url("./06-components/_forms.css") layer(components);
+@import url("./06-components/_tabs.css") layer(components);
+@import url("./06-components/_modals.css") layer(components);
+@import url("./06-components/_battle.css") layer(components);
+@import url("./06-components/_flashcards.css") layer(components);
+@import url("./07-utilities/_spacing.css") layer(utilities);
+@import url("./07-utilities/_display.css") layer(utilities);
+@import url("./07-utilities/_responsive.css") layer(utilities);

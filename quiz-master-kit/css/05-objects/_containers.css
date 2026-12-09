@@ -1,0 +1,75 @@
+.app-shell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-main {
+  flex: 1;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-6) var(--space-8);
+}
+
+.hero-screen {
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-5);
+  padding: var(--space-6);
+  text-align: center;
+  cursor: pointer;
+}
+
+.hero-prompt {
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  text-shadow: 0 0 14px var(--accent-gold-glow);
+  animation: heroBlink calc(1.4s / var(--anim-speed)) infinite ease-in-out;
+}
+
+@keyframes heroBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.22; }
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: var(--space-4);
+}
+
+/* Tamaños de tarjetas en biblioteca: chico, mediano (por defecto) y grande */
+.grid-cards--sm {
+  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+  gap: var(--space-3);
+}
+
+.grid-cards--sm .test-item {
+  padding: var(--space-3);
+}
+
+.grid-cards--sm .card__title {
+  font-size: var(--text-base);
+}
+
+.grid-cards--lg {
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: var(--space-6);
+}
+
+.grid-cards--lg .test-item {
+  padding: var(--space-6);
+}

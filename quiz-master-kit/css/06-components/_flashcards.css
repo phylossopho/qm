@@ -1,0 +1,88 @@
+.flashcard-stage-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 660px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.flashcard-kaplay-box {
+  position: relative;
+  width: 100%;
+  min-height: 310px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--accent-gold);
+  box-shadow:
+    inset 0 0 0 2px var(--bg-surface),
+    inset 0 0 0 3px var(--border-frame),
+    var(--shadow-panel);
+  background: radial-gradient(circle at 50% 45%, rgba(104, 89, 184, 0.22) 0%, var(--bg-surface) 75%);
+  cursor: pointer;
+}
+
+.flashcard-kaplay-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.flashcard-scene {
+  position: relative;
+  z-index: 2;
+  perspective: 1200px;
+  width: 100%;
+  min-height: 310px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+}
+
+.flashcard {
+  width: 100%;
+  min-height: 250px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform calc(0.5s / var(--anim-speed)) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flashcard.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flashcard__face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-6);
+  background: linear-gradient(180deg, rgba(26, 39, 64, 0.92) 0%, rgba(15, 23, 41, 0.95) 100%);
+  border: 1px solid var(--border-inner);
+  border-radius: var(--radius-md);
+  backdrop-filter: blur(4px);
+}
+
+body[data-theme="light"] .flashcard__face,
+body[data-theme="light-hc"] .flashcard__face {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.93) 0%, rgba(238, 243, 250, 0.96) 100%);
+}
+
+.flashcard__face--back {
+  transform: rotateY(180deg);
+}
+
+.srs-rating-group {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}

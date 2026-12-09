@@ -1,0 +1,143 @@
+/* Ruta: css/pages/hero.css */
+/* Imagen esperada en: ./assets/images/logo-quizmaster.jpg */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+body {
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.5;
+}
+
+/* Ocultar header y footer en la Hero Page sin eliminarlos del DOM */
+body.is-hero-page .app-header,
+body.is-hero-page .site-header,
+body.is-hero-page .app-footer,
+body.is-hero-page .site-footer,
+body.is-hero-page .mobile-tabbar {
+  display: none !important;
+}
+
+.hero-page {
+  position: relative;
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+  background-color: var(--bg-app);
+  background-image:
+    radial-gradient(circle at 50% 42%, var(--accent-gold-glow) 0%, transparent 60%),
+    linear-gradient(to right, var(--bg-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--bg-grid-line) 1px, transparent 1px);
+  background-size: 100% 100%, 28px 28px, 28px 28px;
+  cursor: pointer;
+  user-select: none;
+  overflow: hidden;
+  transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+.hero-stage {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-6);
+  text-align: center;
+}
+
+.hero-logo-box {
+  width: min(84vw, 400px);
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: transform var(--transition-base);
+}
+
+.hero-page:hover .hero-logo-box {
+  transform: scale(1.02);
+}
+
+.hero-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.55));
+}
+
+/* Parpadeo clásico tipo máquina arcade de los 90's */
+.hero-start-prompt {
+  font-family: var(--font-heading);
+  font-size: clamp(1.15rem, 2.8vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  text-shadow:
+    0 0 12px var(--accent-gold-glow),
+    0 2px 0 rgba(0, 0, 0, 0.75);
+  animation: arcade90sBlink steps(1, end) calc(1.05s / var(--anim-speed)) infinite;
+}
+
+@keyframes arcade90sBlink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0.08;
+  }
+}
+
+.hero-hint {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 1024px) {
+  .hero-logo-box {
+    width: min(60vw, 350px);
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-page {
+    padding: var(--space-4);
+  }
+
+  .hero-logo-box {
+    width: min(76vw, 290px);
+  }
+
+  .hero-start-prompt {
+    letter-spacing: 0.11em;
+  }
+}

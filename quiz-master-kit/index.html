@@ -1,0 +1,1728 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz Master — Sistema de Diseño RPG Completo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+/* === css/01-settings/_variables.css === */
+/* css/01-settings/_variables.css */
+:root {
+  --font-heading: 'Cinzel', 'Georgia', serif;
+  --font-body: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --font-scale: 1;
+  --text-xs: calc(0.75rem * var(--font-scale));
+  --text-sm: calc(0.875rem * var(--font-scale));
+  --text-base: calc(1rem * var(--font-scale));
+  --text-lg: calc(1.125rem * var(--font-scale));
+  --text-xl: calc(1.45rem * var(--font-scale));
+  --text-2xl: calc(2rem * var(--font-scale));
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-full: 9999px;
+
+  --anim-speed: 1;
+  --transition-fast: calc(0.16s / var(--anim-speed)) ease;
+  --transition-base: calc(0.26s / var(--anim-speed)) ease;
+
+  --z-header: 20;
+  --z-fab: 30;
+  --z-drawer: 45;
+  --z-modal: 60;
+}
+
+body[data-font-size="sm"] { --font-scale: 0.92; }
+body[data-font-size="md"] { --font-scale: 1; }
+body[data-font-size="lg"] { --font-scale: 1.15; }
+
+/* === css/01-settings/_themes.css === */
+/* css/01-settings/_themes.css */
+:root,
+body[data-theme="dark"] {
+  --bg-app: #0d1522;
+  --bg-grid-line: rgba(96, 165, 250, 0.045);
+  --bg-surface: #141f33;
+  --bg-surface-2: #1a2740;
+  --bg-surface-elevated: #20304f;
+  --bg-overlay: rgba(5, 9, 18, 0.82);
+
+  --text-primary: #edf2f7;
+  --text-secondary: #9fb0c7;
+  --text-muted: #6c7f99;
+  --text-inverse: #ffffff;
+
+  --accent-primary: #3b6fd8;
+  --accent-primary-top: #5288f2;
+  --accent-primary-bottom: #274fa3;
+  --accent-secondary: #6859b8;
+  --accent-secondary-top: #8172d4;
+  --accent-secondary-bottom: #4b3d94;
+  --accent-gold: #c9a45c;
+  --accent-gold-glow: rgba(201, 164, 92, 0.35);
+
+  --status-success: #2ea866;
+  --status-success-bg: rgba(46, 168, 102, 0.16);
+  --status-danger: #d64545;
+  --status-danger-bg: rgba(214, 69, 69, 0.16);
+
+  --border-frame: #334666;
+  --border-inner: rgba(164, 194, 244, 0.16);
+  --bevel-light: rgba(255, 255, 255, 0.14);
+  --bevel-dark: rgba(0, 0, 0, 0.55);
+  --shadow-panel: 0 10px 26px rgba(0, 0, 0, 0.48);
+}
+
+body[data-theme="dark-hc"] {
+  --bg-app: #000000;
+  --bg-grid-line: rgba(255, 255, 255, 0.08);
+  --bg-surface: #0a0a0a;
+  --bg-surface-2: #121212;
+  --bg-surface-elevated: #1c1c1c;
+  --bg-overlay: rgba(0, 0, 0, 0.92);
+
+  --text-primary: #ffffff;
+  --text-secondary: #e2e8f0;
+  --text-muted: #cbd5e1;
+  --text-inverse: #000000;
+
+  --accent-primary: #60a5fa;
+  --accent-primary-top: #93c5fd;
+  --accent-primary-bottom: #3b82f6;
+  --accent-secondary: #c084fc;
+  --accent-secondary-top: #d8b4fe;
+  --accent-secondary-bottom: #9333ea;
+  --accent-gold: #fde047;
+  --accent-gold-glow: rgba(253, 224, 71, 0.45);
+
+  --status-success: #4ade80;
+  --status-success-bg: rgba(74, 222, 128, 0.24);
+  --status-danger: #f87171;
+  --status-danger-bg: rgba(248, 113, 113, 0.24);
+
+  --border-frame: #ffffff;
+  --border-inner: #fde047;
+  --bevel-light: rgba(255, 255, 255, 0.4);
+  --bevel-dark: #000000;
+  --shadow-panel: 0 0 0 2px #ffffff;
+}
+
+body[data-theme="light"] {
+  --bg-app: #e6ecf5;
+  --bg-grid-line: rgba(37, 99, 235, 0.055);
+  --bg-surface: #f8fafd;
+  --bg-surface-2: #eef3fa;
+  --bg-surface-elevated: #ffffff;
+  --bg-overlay: rgba(15, 23, 42, 0.58);
+
+  --text-primary: #131d2e;
+  --text-secondary: #465873;
+  --text-muted: #64748b;
+  --text-inverse: #ffffff;
+
+  --accent-primary: #2b5fc7;
+  --accent-primary-top: #4378e3;
+  --accent-primary-bottom: #1e4699;
+  --accent-secondary: #6450b5;
+  --accent-secondary-top: #7e6ad1;
+  --accent-secondary-bottom: #48378f;
+  --accent-gold: #b58328;
+  --accent-gold-glow: rgba(181, 131, 40, 0.28);
+
+  --status-success: #1b8a4b;
+  --status-success-bg: rgba(27, 138, 75, 0.14);
+  --status-danger: #c93434;
+  --status-danger-bg: rgba(201, 52, 52, 0.14);
+
+  --border-frame: #b5c3d9;
+  --border-inner: rgba(255, 255, 255, 0.85);
+  --bevel-light: rgba(255, 255, 255, 0.9);
+  --bevel-dark: rgba(15, 23, 42, 0.16);
+  --shadow-panel: 0 8px 20px rgba(15, 23, 42, 0.14);
+}
+
+body[data-theme="light-hc"] {
+  --bg-app: #ffffff;
+  --bg-grid-line: rgba(0, 0, 0, 0.06);
+  --bg-surface: #ffffff;
+  --bg-surface-2: #f4f6fa;
+  --bg-surface-elevated: #ffffff;
+  --bg-overlay: rgba(0, 0, 0, 0.78);
+
+  --text-primary: #000000;
+  --text-secondary: #111827;
+  --text-muted: #1f2937;
+  --text-inverse: #ffffff;
+
+  --accent-primary: #1d4ed8;
+  --accent-primary-top: #2563eb;
+  --accent-primary-bottom: #1e3a8a;
+  --accent-secondary: #5b21b6;
+  --accent-secondary-top: #6d28d9;
+  --accent-secondary-bottom: #4c1d95;
+  --accent-gold: #92400e;
+  --accent-gold-glow: rgba(146, 64, 14, 0.25);
+
+  --status-success: #15803d;
+  --status-success-bg: rgba(21, 128, 61, 0.16);
+  --status-danger: #b91c1c;
+  --status-danger-bg: rgba(185, 28, 28, 0.16);
+
+  --border-frame: #000000;
+  --border-inner: #1d4ed8;
+  --bevel-light: rgba(255, 255, 255, 0.5);
+  --bevel-dark: rgba(0, 0, 0, 0.35);
+  --shadow-panel: 0 0 0 2px #000000;
+}
+
+/* Contraste de etiquetas de repaso por tema */
+body[data-theme="light"] .badge--pending-today,
+body[data-theme="light-hc"] .badge--pending-today {
+  color: #7c4a03;
+  background: linear-gradient(180deg, rgba(245, 196, 98, 0.38) 0%, rgba(217, 160, 54, 0.25) 100%);
+  border-color: #9a6312;
+}
+
+body[data-theme="light"] .badge--in-review,
+body[data-theme="light-hc"] .badge--in-review {
+  color: #3b267d;
+  background: rgba(100, 80, 181, 0.16);
+  border-color: #5b45a8;
+}
+
+body[data-theme="dark-hc"] .badge--pending-today {
+  color: #fef08a;
+  background: rgba(133, 77, 14, 0.55);
+  border-color: #fde047;
+}
+
+body[data-theme="dark-hc"] .badge--in-review {
+  color: #f3e8ff;
+  background: rgba(107, 33, 168, 0.55);
+  border-color: #d8b4fe;
+}
+
+/* === css/03-generic/_reset.css === */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; min-height: 100%; }
+img, svg, canvas, video { display: block; max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+ul[class], ol[class] { list-style: none; margin: 0; padding: 0; }
+
+/* === css/04-elements/_base.css === */
+body {
+  background-color: var(--bg-app);
+  background-image:
+    linear-gradient(to right, var(--bg-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--bg-grid-line) 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.5;
+  transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+h1, h2, h3, .font-heading {
+  font-family: var(--font-heading);
+  letter-spacing: 0.03em;
+  margin: 0;
+  line-height: 1.25;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
+}
+
+/* === css/05-objects/_containers.css === */
+.app-shell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-main {
+  flex: 1;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-6) var(--space-8);
+}
+
+.hero-screen {
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-5);
+  padding: var(--space-6);
+  text-align: center;
+  cursor: pointer;
+}
+
+.hero-prompt {
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  text-shadow: 0 0 14px var(--accent-gold-glow);
+  animation: heroBlink calc(1.4s / var(--anim-speed)) infinite ease-in-out;
+}
+
+@keyframes heroBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.22; }
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: var(--space-4);
+}
+
+/* Tamaños de tarjetas en biblioteca: chico, mediano (por defecto) y grande */
+.grid-cards--sm {
+  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+  gap: var(--space-3);
+}
+
+.grid-cards--sm .test-item {
+  padding: var(--space-3);
+}
+
+.grid-cards--sm .card__title {
+  font-size: var(--text-base);
+}
+
+.grid-cards--lg {
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: var(--space-6);
+}
+
+.grid-cards--lg .test-item {
+  padding: var(--space-6);
+}
+
+/* === css/06-components/_header.css === */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-6);
+  background: linear-gradient(180deg, var(--bg-surface-2) 0%, var(--bg-surface) 100%);
+  border-bottom: 1px solid var(--border-frame);
+  box-shadow: inset 0 -1px 0 var(--border-inner), var(--shadow-panel);
+}
+
+.app-header__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--text-lg);
+  color: var(--text-primary);
+}
+
+.app-header__nav,
+.app-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.hamburger-btn { display: none; }
+
+.mobile-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-drawer);
+  background: var(--bg-overlay);
+}
+
+.mobile-drawer {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: min(82vw, 310px);
+  z-index: calc(var(--z-drawer) + 1);
+  background: linear-gradient(180deg, var(--bg-surface-2) 0%, var(--bg-surface) 100%);
+  border-right: 1px solid var(--border-frame);
+  box-shadow: inset -1px 0 0 var(--border-inner), var(--shadow-panel);
+  padding: var(--space-5) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.mobile-tabbar { display: none; }
+
+/* === css/06-components/_buttons.css === */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 0.55rem 1.1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-frame);
+  background: linear-gradient(180deg, var(--bg-surface-elevated) 0%, var(--bg-surface) 100%);
+  box-shadow:
+    inset 0 1px 0 var(--bevel-light),
+    inset 0 -1px 0 var(--bevel-dark),
+    0 2px 6px rgba(0, 0, 0, 0.28);
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: var(--text-sm);
+  cursor: pointer;
+  transition: transform var(--transition-fast), filter var(--transition-fast), border-color var(--transition-fast);
+}
+
+.btn:hover:not(:disabled) {
+  filter: brightness(1.08);
+  border-color: var(--accent-gold);
+}
+
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.btn--primary {
+  background: linear-gradient(180deg, var(--accent-primary-top) 0%, var(--accent-primary-bottom) 100%);
+  border-color: var(--accent-primary-top);
+  color: var(--text-inverse);
+}
+
+.btn--secondary {
+  background: linear-gradient(180deg, var(--accent-secondary-top) 0%, var(--accent-secondary-bottom) 100%);
+  border-color: var(--accent-secondary-top);
+  color: var(--text-inverse);
+}
+
+.btn--gold,
+.btn--active-filter {
+  background: linear-gradient(180deg, rgba(201, 164, 92, 0.34) 0%, rgba(133, 102, 42, 0.28) 100%);
+  border-color: var(--accent-gold);
+  color: var(--text-primary);
+}
+
+.btn--outline {
+  background: transparent;
+  border-color: var(--border-frame);
+}
+
+.btn--ghost {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.btn--ghost:hover:not(:disabled) {
+  background: var(--bg-surface-elevated);
+  border-color: var(--border-frame);
+}
+
+.btn--danger {
+  background: linear-gradient(180deg, #e05a5a 0%, #a82828 100%);
+  border-color: #f07878;
+  color: #ffffff;
+}
+
+.btn--sm { padding: 0.35rem 0.75rem; font-size: var(--text-xs); }
+.btn--lg { padding: 0.75rem 1.4rem; font-size: var(--text-base); }
+.btn--icon { padding: 0.48rem; aspect-ratio: 1 / 1; }
+
+.fab {
+  position: fixed;
+  right: var(--space-6);
+  bottom: var(--space-6);
+  z-index: var(--z-fab);
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(180deg, var(--accent-primary-top) 0%, var(--accent-primary-bottom) 100%);
+  color: var(--text-inverse);
+  border: 2px solid var(--accent-gold);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 14px var(--accent-gold-glow);
+  font-size: 1.4rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform var(--transition-fast);
+}
+
+.fab:hover { transform: scale(1.06); }
+
+/* === css/06-components/_cards.css === */
+.card {
+  position: relative;
+  background: linear-gradient(180deg, var(--bg-surface-2) 0%, var(--bg-surface) 100%);
+  border: 1px solid var(--border-frame);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  box-shadow:
+    inset 0 0 0 1px var(--border-inner),
+    inset 0 1px 0 var(--bevel-light),
+    var(--shadow-panel);
+}
+
+.card--elevated {
+  background: linear-gradient(180deg, var(--bg-surface-elevated) 0%, var(--bg-surface-2) 100%);
+}
+
+.card--framed {
+  border-color: var(--accent-gold);
+  box-shadow:
+    inset 0 0 0 2px var(--bg-surface),
+    inset 0 0 0 3px var(--border-frame),
+    var(--shadow-panel);
+}
+
+.card--framed::before,
+.card--framed::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--accent-gold);
+  pointer-events: none;
+}
+
+.card--framed::before { top: 5px; left: 5px; border-right: 0; border-bottom: 0; }
+.card--framed::after { bottom: 5px; right: 5px; border-left: 0; border-top: 0; }
+
+.card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-bottom: var(--space-3);
+  margin-bottom: var(--space-3);
+  border-bottom: 1px solid var(--border-inner);
+}
+
+.card__title { font-size: var(--text-lg); font-weight: 700; }
+.card__meta { font-size: var(--text-xs); color: var(--text-secondary); }
+
+/* Vistas de Biblioteca: Cuadrícula (grid-cards), Lista y Compacta */
+.library-list--view-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.library-list--view-list .test-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.library-list--view-compact {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.library-list--view-compact .test-item {
+  padding: var(--space-2) var(--space-3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.library-list--view-compact .test-item__desc { display: none; }
+
+/* Modificadores de tamaño también aplicables en vista lista */
+.library-list--view-list.size-sm .test-item { padding: var(--space-2) var(--space-3); }
+.library-list--view-list.size-lg .test-item { padding: var(--space-6); }
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 1px solid var(--border-frame);
+  background: var(--bg-surface);
+  color: var(--accent-gold);
+}
+
+/* Etiquetas de repaso espaciado y pendientes hoy con animación llamativa */
+.pending-pill-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pending-pill-canvas {
+  position: absolute;
+  inset: -8px -12px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.badge--pending-today {
+  position: relative;
+  z-index: 2;
+  border-color: var(--accent-gold);
+  background: linear-gradient(180deg, rgba(201, 164, 92, 0.28) 0%, rgba(120, 86, 24, 0.35) 100%);
+  color: #fde047;
+  box-shadow: 0 0 12px var(--accent-gold-glow);
+  animation: pendingAttention calc(1.8s / var(--anim-speed)) infinite ease-in-out;
+}
+
+.badge--in-review {
+  border-color: var(--accent-secondary-top);
+  color: #ddd6fe;
+  background: rgba(104, 89, 184, 0.22);
+}
+
+@keyframes pendingAttention {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    box-shadow: 0 0 8px var(--accent-gold-glow);
+  }
+  50% {
+    transform: translateY(-2px) scale(1.04);
+    box-shadow: 0 0 18px rgba(253, 224, 71, 0.55);
+  }
+}
+
+/* === css/06-components/_forms.css === */
+.field { display: flex; flex-direction: column; gap: var(--space-2); }
+.field__label { font-size: var(--text-sm); font-weight: 600; color: var(--text-secondary); }
+
+.input,
+.select {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-frame);
+  background-color: var(--bg-app);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.35);
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+}
+
+.checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  cursor: pointer;
+  font-size: var(--text-sm);
+}
+
+.checkbox input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent-primary);
+  cursor: pointer;
+}
+
+.range { width: 100%; accent-color: var(--accent-gold); cursor: pointer; }
+
+/* === css/06-components/_tabs.css === */
+.tabs {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-2);
+  border-bottom: 1px solid var(--border-frame);
+  overflow-x: auto;
+}
+
+.tab-btn {
+  padding: 0.55rem 1.1rem;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  border: 1px solid var(--border-frame);
+  border-bottom: none;
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.tab-btn--active {
+  color: var(--text-primary);
+  background: linear-gradient(180deg, var(--accent-primary-top) 0%, var(--bg-surface-2) 100%);
+  border-color: var(--accent-gold);
+  box-shadow: inset 0 1px 0 var(--bevel-light);
+}
+
+/* === css/06-components/_modals.css === */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  background-color: var(--bg-overlay);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+}
+
+.modal-dialog {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  max-height: 90dvh;
+  overflow-y: auto;
+  background: linear-gradient(180deg, var(--bg-surface-2) 0%, var(--bg-surface) 100%);
+  border: 1px solid var(--accent-gold);
+  border-radius: var(--radius-md);
+  box-shadow:
+    inset 0 0 0 2px var(--bg-surface),
+    inset 0 0 0 3px var(--border-frame),
+    0 22px 50px rgba(0, 0, 0, 0.7);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.modal-dialog--sm { max-width: 440px; }
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  border-bottom: 1px solid var(--border-inner);
+  padding-bottom: var(--space-3);
+}
+
+.modal-header__title {
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.modal-body { display: flex; flex-direction: column; gap: var(--space-4); }
+
+.modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  border-top: 1px solid var(--border-inner);
+  padding-top: var(--space-3);
+}
+
+/* === css/06-components/_battle.css === */
+.battle-arena {
+  position: relative;
+  width: 100%;
+  min-height: 245px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 2px solid var(--border-frame);
+  box-shadow: inset 0 0 0 1px var(--accent-gold-glow), var(--shadow-panel);
+  background: radial-gradient(circle at 50% 35%, #263966 0%, #10192b 75%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--space-4);
+}
+
+.battle-arena__hud {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--space-4);
+  z-index: 2;
+}
+
+/* HUD de HP con relleno negro al 33% de opacidad */
+.hp-hud-box {
+  background-color: rgba(0, 0, 0, 0.33);
+  border: 1px solid var(--border-inner);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-3);
+  backdrop-filter: blur(2px);
+  box-shadow: inset 0 1px 0 var(--bevel-light), 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.hp-hud-box__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+  font-size: var(--text-sm);
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+}
+
+.hp-bar {
+  width: 100%;
+  height: 12px;
+  border-radius: var(--radius-full);
+  background-color: rgba(0, 0, 0, 0.65);
+  border: 1px solid var(--border-frame);
+  padding: 1px;
+  overflow: hidden;
+}
+
+.hp-bar__fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: linear-gradient(90deg, #22c55e 0%, #84cc16 100%);
+  transition: width var(--transition-fast);
+}
+
+.hp-bar__fill--enemy {
+  background: linear-gradient(90deg, #ef4444 0%, #f97316 100%);
+}
+
+/* Medidor de racha y Power-Up a los 10 aciertos */
+.streak-meter {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.32rem 0.7rem;
+  border-radius: var(--radius-sm);
+  background-color: rgba(0, 0, 0, 0.42);
+  border: 1px solid var(--border-frame);
+  color: var(--text-primary);
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+
+.streak-meter__dots { display: inline-flex; gap: 3px; }
+
+.streak-meter__dot {
+  width: 6px;
+  height: 10px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.16);
+  transition: background-color var(--transition-fast);
+}
+
+.streak-meter__dot.is-filled { background: var(--accent-gold); }
+
+.streak-meter--powerup {
+  border-color: #38bdf8;
+  background: linear-gradient(90deg, rgba(14, 116, 144, 0.55) 0%, rgba(88, 28, 135, 0.55) 100%);
+  color: #e0f2fe;
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.55);
+  animation: powerUpAura 0.9s infinite alternate ease-in-out;
+}
+
+.streak-meter--powerup .streak-meter__dot.is-filled { background: #38bdf8; }
+
+@keyframes powerUpAura {
+  from { transform: scale(1); }
+  to { transform: scale(1.04); }
+}
+
+/* Cronómetro y castigo tras 3 segundos (-0.01% HP/s) */
+.chronometer-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background-color: rgba(0, 0, 0, 0.45);
+  border: 1px solid var(--accent-gold);
+  color: var(--accent-gold);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.chronometer-badge--penalty {
+  border-color: var(--status-danger);
+  background-color: rgba(185, 28, 28, 0.45);
+  color: #fca5a5;
+  animation: chronoPulse 0.7s infinite alternate ease-in-out;
+}
+
+@keyframes chronoPulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.04); }
+}
+
+.timer-bar {
+  width: 100%;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+
+.timer-bar__fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-gold), var(--accent-primary-top));
+  transition: width 0.25s linear;
+}
+
+.timer-bar__fill--penalty {
+  background: linear-gradient(90deg, #ef4444, #f97316);
+}
+
+.option-list { display: flex; flex-direction: column; gap: var(--space-3); }
+
+.btn-answer {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-frame);
+  background: linear-gradient(90deg, var(--bg-surface-elevated) 0%, var(--bg-surface) 100%);
+  box-shadow: inset 0 1px 0 var(--bevel-light);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.btn-answer:hover:not(:disabled) {
+  border-color: var(--accent-gold);
+  transform: translateX(2px);
+}
+
+.btn-answer__index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  border: 1px solid var(--border-frame);
+  background: var(--bg-app);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.btn-answer--correct {
+  border-color: var(--status-success);
+  background: linear-gradient(90deg, var(--status-success-bg) 0%, var(--bg-surface) 100%);
+}
+
+.btn-answer--correct .btn-answer__index {
+  background: var(--status-success);
+  color: #ffffff;
+  border-color: var(--status-success);
+}
+
+.btn-answer--wrong {
+  border-color: var(--status-danger);
+  background: linear-gradient(90deg, var(--status-danger-bg) 0%, var(--bg-surface) 100%);
+}
+
+.btn-answer--wrong .btn-answer__index {
+  background: var(--status-danger);
+  color: #ffffff;
+  border-color: var(--status-danger);
+}
+
+/* === css/06-components/_flashcards.css === */
+.flashcard-stage-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 660px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.flashcard-kaplay-box {
+  position: relative;
+  width: 100%;
+  min-height: 310px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--accent-gold);
+  box-shadow:
+    inset 0 0 0 2px var(--bg-surface),
+    inset 0 0 0 3px var(--border-frame),
+    var(--shadow-panel);
+  background: radial-gradient(circle at 50% 45%, rgba(104, 89, 184, 0.22) 0%, var(--bg-surface) 75%);
+  cursor: pointer;
+}
+
+.flashcard-kaplay-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.flashcard-scene {
+  position: relative;
+  z-index: 2;
+  perspective: 1200px;
+  width: 100%;
+  min-height: 310px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+}
+
+.flashcard {
+  width: 100%;
+  min-height: 250px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform calc(0.5s / var(--anim-speed)) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flashcard.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flashcard__face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-6);
+  background: linear-gradient(180deg, rgba(26, 39, 64, 0.92) 0%, rgba(15, 23, 41, 0.95) 100%);
+  border: 1px solid var(--border-inner);
+  border-radius: var(--radius-md);
+  backdrop-filter: blur(4px);
+}
+
+body[data-theme="light"] .flashcard__face,
+body[data-theme="light-hc"] .flashcard__face {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.93) 0%, rgba(238, 243, 250, 0.96) 100%);
+}
+
+.flashcard__face--back {
+  transform: rotateY(180deg);
+}
+
+.srs-rating-group {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+/* === css/07-utilities/_spacing.css === */
+.mt-2 { margin-top: var(--space-2); }
+.mt-4 { margin-top: var(--space-4); }
+.mt-6 { margin-top: var(--space-6); }
+.mb-2 { margin-bottom: var(--space-2); }
+.mb-4 { margin-bottom: var(--space-4); }
+.p-4  { padding: var(--space-4); }
+.p-6  { padding: var(--space-6); }
+.gap-2 { gap: var(--space-2); }
+.gap-3 { gap: var(--space-3); }
+.gap-4 { gap: var(--space-4); }
+
+/* === css/07-utilities/_display.css === */
+.is-hidden { display: none !important; }
+.flex { display: flex; }
+.flex-col { display: flex; flex-direction: column; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.w-full { width: 100%; }
+
+/* === css/07-utilities/_responsive.css === */
+@media (max-width: 1024px) {
+  .app-header { padding: var(--space-3) var(--space-4); }
+  .app-main { padding: var(--space-4); }
+  .hide-label-tablet { display: none; }
+  .grid-cards { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+}
+
+@media (max-width: 767px) {
+  .app-header { padding: var(--space-2) var(--space-3); }
+  .app-header__nav,
+  .app-header__actions .btn-label,
+  .hide-on-mobile { display: none !important; }
+  .hamburger-btn { display: inline-flex; }
+  .grid-2,
+  .srs-rating-group { grid-template-columns: 1fr; }
+  .battle-arena { min-height: 190px; padding: var(--space-3); }
+  .battle-arena__hud { grid-template-columns: 1fr; gap: var(--space-2); }
+  .modal-dialog { padding: var(--space-4); max-height: 92dvh; }
+  .modal-footer { flex-direction: column-reverse; }
+  .modal-footer .btn { width: 100%; }
+  .app-main { padding: var(--space-3) var(--space-3) 5.2rem; }
+  .fab { right: var(--space-4); bottom: 4.8rem; width: 50px; height: 50px; }
+  .mobile-tabbar {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: var(--z-header);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-1);
+    background: linear-gradient(180deg, var(--bg-surface-2) 0%, var(--bg-surface) 100%);
+    border-top: 1px solid var(--border-frame);
+    padding: var(--space-1) var(--space-2);
+  }
+}
+
+  </style>
+  <script src="https://unpkg.com/kaplay@3001/dist/kaplay.js"></script>
+</head>
+<body data-theme="dark" data-font-size="md">
+  <div class="app-shell">
+    <!-- BARRA DE NAVEGACIÓN SUPERIOR -->
+    <header class="app-header">
+      <div class="app-header__brand">
+        <button class="btn btn--ghost btn--icon hamburger-btn" id="btn-drawer" aria-label="Abrir menú">☰</button>
+        <span>⚔️ BATALLA RPG · QUIZ MASTER</span>
+      </div>
+
+      <nav class="app-header__nav">
+        <button class="btn btn--ghost" data-jump="#sec-hero">Hero</button>
+        <button class="btn btn--ghost" data-jump="#sec-lobby">Lobby y Biblioteca</button>
+        <button class="btn btn--ghost" data-jump="#sec-battle">Batalla RPG</button>
+        <button class="btn btn--ghost" data-jump="#sec-flashcards">Tarjetas</button>
+      </nav>
+
+      <div class="app-header__actions">
+        <select class="select" id="theme-switcher" aria-label="Tema visual">
+          <option value="dark">Oscuro</option>
+          <option value="dark-hc">Oscuro Alto Contraste</option>
+          <option value="light">Claro</option>
+          <option value="light-hc">Claro Alto Contraste</option>
+        </select>
+        <button class="btn btn--primary" id="btn-open-settings" title="Configuración">
+          <span>⚙️</span>
+          <span class="btn-label hide-label-tablet">Ajustes</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- MENÚ HAMBURGUESA (MÓVIL) -->
+    <div class="mobile-drawer-backdrop is-hidden" id="drawer-backdrop"></div>
+    <aside class="mobile-drawer is-hidden" id="mobile-drawer">
+      <div class="flex items-center justify-between mb-4">
+        <span class="font-heading">Menú RPG</span>
+        <button class="btn btn--ghost btn--icon" id="btn-close-drawer">✕</button>
+      </div>
+      <button class="btn btn--ghost w-full" data-jump="#sec-hero">🏠 Hero / Bienvenida</button>
+      <button class="btn btn--ghost w-full" data-jump="#sec-lobby">📚 Lobby y Biblioteca</button>
+      <button class="btn btn--ghost w-full" data-jump="#sec-battle">⚔️ Batalla RPG</button>
+      <button class="btn btn--ghost w-full" data-jump="#sec-flashcards">🗂️ Tarjetas de Estudio</button>
+      <button class="btn btn--primary w-full mt-4" id="btn-open-settings-drawer">⚙️ Configuración</button>
+    </aside>
+
+    <main class="app-main flex-col gap-4">
+      <!-- 1. HERO / WELCOME -->
+      <section class="card card--framed" id="sec-hero">
+        <div class="card__header">
+          <h2 class="card__title">1. Pantalla Hero (Welcome)</h2>
+          <span class="badge">.card--framed / .hero-prompt</span>
+        </div>
+        <div class="hero-screen">
+          <h1 class="font-heading" style="font-size: var(--text-2xl);">QUIZ MASTER</h1>
+          <p class="hero-prompt">Toca o presiona cualquier tecla para comenzar</p>
+        </div>
+      </section>
+
+      <!-- 2. LOBBY Y BIBLIOTECA -->
+      <section class="card" id="sec-lobby">
+        <div class="card__header">
+          <h2 class="card__title">2. Lobby y Biblioteca de Tests</h2>
+          <div class="flex items-center gap-2" style="flex-wrap: wrap;">
+            <span class="pending-pill-wrap" id="pending-pill-wrap">
+              <canvas class="pending-pill-canvas" id="pending-pill-canvas"></canvas>
+              <span class="badge badge--pending-today">✨ Pendientes hoy: 7</span>
+            </span>
+            <span class="badge badge--in-review">En repaso: 12</span>
+            <button class="btn btn--gold btn--sm" id="btn-empty-alert">Probar alerta sin tests</button>
+          </div>
+        </div>
+
+        <div class="grid-cards mb-4">
+          <article class="card card--elevated">
+            <h3 class="card__title">⚔️ Modo RPG</h3>
+            <p class="card__meta mt-2">Combate animado con Kaplay, límite de tiempo y drenaje de HP en difícil.</p>
+            <button class="btn btn--primary mt-4 w-full">Iniciar Batalla</button>
+          </article>
+          <article class="card card--elevated">
+            <h3 class="card__title">📝 Modo Clásico</h3>
+            <p class="card__meta mt-2">Pregunta directa con 4 opciones de respuesta sin escena de combate.</p>
+            <button class="btn btn--secondary mt-4 w-full">Iniciar Clásico</button>
+          </article>
+          <article class="card card--elevated">
+            <h3 class="card__title">🗂️ Tarjetas de Estudio</h3>
+            <p class="card__meta mt-2">Repaso espaciado que refuerza los temas que más te cuestan.</p>
+            <button class="btn btn--gold mt-4 w-full">Repasar Tarjetas</button>
+          </article>
+        </div>
+
+        <!-- CONTROLES DE VISTA (CUADRÍCULA / LISTA / COMPACTA) Y TAMAÑO (CHICA / MEDIANA / GRANDE) -->
+        <div class="flex items-center justify-between gap-2 mb-4" style="flex-wrap: wrap;">
+          <div class="flex gap-2" role="group" aria-label="Vista de biblioteca">
+            <button class="btn btn--sm btn--active-filter" data-lib-view="grid">Cuadrícula</button>
+            <button class="btn btn--sm" data-lib-view="list">Lista</button>
+            <button class="btn btn--sm" data-lib-view="compact">Compacta</button>
+          </div>
+          <div class="flex gap-2" role="group" aria-label="Tamaño de tarjetas">
+            <button class="btn btn--sm" data-lib-size="sm">Chica</button>
+            <button class="btn btn--sm btn--active-filter" data-lib-size="md">Mediana</button>
+            <button class="btn btn--sm" data-lib-size="lg">Grande</button>
+          </div>
+        </div>
+
+        <div class="grid-cards" id="library-container">
+          <article class="card card--elevated test-item">
+            <div>
+              <div class="flex items-center gap-2" style="flex-wrap: wrap;">
+                <span class="badge">Matemáticas</span>
+                <span class="badge badge--pending-today">5 pendientes hoy</span>
+              </div>
+              <h3 class="card__title mt-2">Aritmética Básica v3</h3>
+              <p class="card__meta test-item__desc mt-2">Números naturales, operaciones, fracciones, decimales y porcentajes.</p>
+            </div>
+            <span class="card__meta">40 preguntas</span>
+          </article>
+          <article class="card card--elevated test-item">
+            <div>
+              <div class="flex items-center gap-2" style="flex-wrap: wrap;">
+                <span class="badge">Historia</span>
+                <span class="badge badge--in-review">2 en repaso</span>
+              </div>
+              <h3 class="card__title mt-2">Historia Universal</h3>
+              <p class="card__meta test-item__desc mt-2">Repaso de civilizaciones antiguas y edad moderna.</p>
+            </div>
+            <span class="card__meta">25 preguntas</span>
+          </article>
+          <article class="card card--elevated test-item">
+            <div>
+              <span class="badge">Ciencias</span>
+              <h3 class="card__title mt-2">Biología Celular</h3>
+              <p class="card__meta test-item__desc mt-2">Estructura celular, organelos y procesos metabólicos.</p>
+            </div>
+            <span class="card__meta">30 preguntas</span>
+          </article>
+        </div>
+      </section>
+
+      <!-- 3. BATALLA RPG -->
+      <section class="card" id="sec-battle">
+        <div class="card__header">
+          <h2 class="card__title">3. Arena de Batalla RPG</h2>
+          <div class="flex items-center gap-2" style="flex-wrap: wrap;">
+            <div class="streak-meter" id="streak-meter" title="10 aciertos seguidos activan Power-Up de daño extra">
+              <span id="streak-label">⚡ Racha: 8/10</span>
+              <span class="streak-meter__dots" id="streak-dots"></span>
+            </div>
+
+            <span class="chronometer-badge" id="chrono-badge">
+              <span aria-hidden="true">⏱️</span>
+              <span id="chrono-time">15s</span>
+              <span id="chrono-penalty-tag" class="is-hidden">· -0.01% HP/s</span>
+            </span>
+
+            <button class="btn btn--sm btn--outline" id="btn-open-pause" title="Pausar o rendirse">⏸️ Pausa</button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 mb-4" style="flex-wrap: wrap;">
+          <div class="flex items-center gap-2" style="flex-wrap: wrap;">
+            <button class="btn btn--sm btn--gold" id="btn-toggle-penalty">Simular +3s (Castigo 0.01%/s)</button>
+            <select class="select" id="class-relation" style="width: auto;">
+              <option value="advantage">Ventaja (+2 → 8 daño)</option>
+              <option value="neutral" selected>Neutral (6 daño)</option>
+              <option value="disadvantage">Desventaja (-2 → 4 daño)</option>
+            </select>
+            <button class="btn btn--sm btn--gold" id="btn-add-streak">+1 Acierto (Power-Up x10)</button>
+            <button class="btn btn--sm btn--ghost" id="btn-reset-streak">Reiniciar racha</button>
+          </div>
+          <span class="badge" id="damage-preview">Daño actual: 6</span>
+        </div>
+
+        <div class="battle-arena mb-4">
+          <div class="battle-arena__hud">
+            <div class="hp-hud-box">
+              <div class="hp-hud-box__header">
+                <strong>Tú (Mago)</strong>
+                <span id="player-hp-text">100.00 / 100</span>
+              </div>
+              <div class="hp-bar"><div class="hp-bar__fill" id="player-hp-fill" style="width: 100%;"></div></div>
+            </div>
+
+            <span class="badge">Escenario Kaplay</span>
+
+            <div class="hp-hud-box">
+              <div class="hp-hud-box__header">
+                <strong>Enemigo</strong>
+                <span>94 / 100</span>
+              </div>
+              <div class="hp-bar"><div class="hp-bar__fill hp-bar__fill--enemy" style="width: 94%;"></div></div>
+            </div>
+          </div>
+
+          <div class="timer-bar mt-4">
+            <div class="timer-bar__fill" id="battle-timer-fill" style="width: 75%;"></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card card--elevated">
+            <span class="badge">El enemigo pregunta</span>
+            <h3 class="card__title mt-4">Una tienda recibió 1,250.75 pesos el lunes y 2,348.50 pesos el martes. ¿Cuánto recibió en total?</h3>
+          </div>
+
+          <div class="option-list">
+            <button class="btn-answer"><span class="btn-answer__index">1</span><span>3,598.25 pesos</span></button>
+            <button class="btn-answer"><span class="btn-answer__index">2</span><span>3,599.26 pesos</span></button>
+            <button class="btn-answer btn-answer--correct"><span class="btn-answer__index">✓</span><span>3,599.25 pesos</span></button>
+            <button class="btn-answer btn-answer--wrong"><span class="btn-answer__index">4</span><span>3,599.15 pesos</span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. TARJETAS DE ESTUDIO -->
+      <section class="card" id="sec-flashcards">
+        <div class="card__header">
+          <h2 class="card__title">4. Tarjetas de Estudio (Volteo + Kaplay)</h2>
+          <span class="badge">Repaso espaciado</span>
+        </div>
+
+        <div class="flashcard-stage-wrap">
+          <div class="flashcard-kaplay-box" id="kaplay-flashcard-box" title="Clic para voltear">
+            <canvas class="flashcard-kaplay-canvas" id="kaplay-flashcard-canvas"></canvas>
+            <div class="flashcard-scene">
+              <div class="flashcard" id="demo-flashcard">
+                <div class="card card--framed flashcard__face">
+                  <span class="badge mb-4">Pregunta</span>
+                  <h3 class="card__title">¿Cuánto es 25% de 80?</h3>
+                  <p class="card__meta mt-4">(Toca la tarjeta para voltear con efecto Kaplay)</p>
+                </div>
+                <div class="card card--framed flashcard__face flashcard__face--back">
+                  <span class="badge mb-4">Respuesta Correcta</span>
+                  <h3 class="card__title">20</h3>
+                  <div class="srs-rating-group mt-6 w-full">
+                    <button class="btn btn--danger btn--sm" type="button" data-srs="unknown">No la conocía</button>
+                    <button class="btn btn--secondary btn--sm" type="button" data-srs="hard">Me costó</button>
+                    <button class="btn btn--primary btn--sm" type="button" data-srs="easy">Fácil</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FAB IMPORTAR TXT -->
+    <button class="fab" title="Importar test (.txt)" aria-label="Importar test">＋</button>
+
+    <!-- TAB BAR INFERIOR MÓVIL -->
+    <nav class="mobile-tabbar" aria-label="Navegación móvil">
+      <button class="btn btn--ghost btn--sm" data-jump="#sec-hero" aria-label="Inicio">🏠</button>
+      <button class="btn btn--ghost btn--sm" data-jump="#sec-lobby" aria-label="Biblioteca">📚</button>
+      <button class="btn btn--ghost btn--sm" data-jump="#sec-battle" aria-label="Batalla">⚔️</button>
+      <button class="btn btn--ghost btn--sm" id="btn-open-settings-mobile" aria-label="Ajustes">⚙️</button>
+    </nav>
+  </div>
+
+  <!-- MODAL DE CONFIGURACIÓN -->
+  <div class="modal-backdrop is-hidden" id="modal-settings">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="modal-header">
+        <h2 class="modal-header__title" id="settings-title">Ajustes del Juego</h2>
+        <button class="btn btn--sm" id="btn-close-settings">Cerrar</button>
+      </div>
+      <div class="tabs" role="tablist">
+        <button class="tab-btn tab-btn--active" data-tab="panel-sound">Sonido</button>
+        <button class="tab-btn" data-tab="panel-battle">Batalla</button>
+        <button class="tab-btn" data-tab="panel-aspect">Aspecto</button>
+      </div>
+      <div class="modal-body">
+        <div id="panel-sound" class="flex-col gap-4">
+          <label class="field"><span class="field__label">Volumen Música</span><input class="range" type="range" min="0" max="100" value="75" /></label>
+          <label class="field"><span class="field__label">Volumen SFX</span><input class="range" type="range" min="0" max="100" value="85" /></label>
+        </div>
+        <div id="panel-battle" class="flex-col gap-4 is-hidden">
+          <label class="field"><span class="field__label">Tiempo límite por pregunta (segundos)</span><input class="input" type="number" min="5" max="120" value="20" /></label>
+          <label class="checkbox"><input type="checkbox" checked /><span>Modo difícil: descontar 0.01% del HP por segundo tras pasar 3 segundos</span></label>
+          <label class="field">
+            <span class="field__label">Velocidad de animación</span>
+            <select class="select" id="anim-speed-switcher">
+              <option value="0.75">Lenta</option>
+              <option value="1" selected>Normal</option>
+              <option value="1.5">Rápida</option>
+            </select>
+          </label>
+        </div>
+        <div id="panel-aspect" class="flex-col gap-4 is-hidden">
+          <label class="field">
+            <span class="field__label">Tamaño de Fuente del Texto</span>
+            <select class="select" id="font-size-switcher">
+              <option value="sm">Pequeña</option>
+              <option value="md" selected>Mediana</option>
+              <option value="lg">Grande</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field__label">Tema Visual</span>
+            <select class="select" id="modal-theme-switcher">
+              <option value="dark">Oscuro</option>
+              <option value="dark-hc">Oscuro Alto Contraste</option>
+              <option value="light">Claro</option>
+              <option value="light-hc">Claro Alto Contraste</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" id="btn-cancel-settings">Cancelar</button>
+        <button class="btn btn--primary" id="btn-save-settings">Aplicar Cambios</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ALERTA SIN TESTS -->
+  <div class="modal-backdrop is-hidden" id="modal-no-tests">
+    <div class="modal-dialog modal-dialog--sm" role="alertdialog" aria-modal="true">
+      <div class="modal-header"><h3 class="modal-header__title">Biblioteca Vacía</h3></div>
+      <div class="modal-body"><p>Importa al menos un test en formato <code>.txt</code> a tu biblioteca antes de iniciar la práctica.</p></div>
+      <div class="modal-footer">
+        <button class="btn" id="btn-close-alert">Cerrar</button>
+        <button class="btn btn--primary" id="btn-go-import">Ir a Biblioteca</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE PAUSA / RENDIRSE -->
+  <div class="modal-backdrop is-hidden" id="modal-pause">
+    <div class="modal-dialog modal-dialog--sm" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="modal-header">
+        <h3 class="modal-header__title" id="pause-title">⏸️ Batalla en Pausa</h3>
+      </div>
+      <div class="modal-body">
+        <p>El cronómetro está detenido. Tus fallos hasta este momento ya quedaron registrados para las tarjetas de repaso.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn--primary" id="btn-resume-battle">Continuar Batalla</button>
+        <button class="btn btn--danger" id="btn-surrender-battle">Rendirse y Salir</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script clásico (sin type="module") para que funcione perfecto abriendo index.html directo con doble clic (file://) -->
+  <script>
+    // 1. Temas y tamaño de fuente
+    const headerTheme = document.getElementById("theme-switcher");
+    const modalTheme = document.getElementById("modal-theme-switcher");
+    function setTheme(val) {
+      document.body.setAttribute("data-theme", val);
+      headerTheme.value = val;
+      modalTheme.value = val;
+    }
+    headerTheme.addEventListener("change", (e) => setTheme(e.target.value));
+    modalTheme.addEventListener("change", (e) => setTheme(e.target.value));
+
+    document.getElementById("font-size-switcher").addEventListener("change", (e) => {
+      document.body.setAttribute("data-font-size", e.target.value);
+    });
+
+    document.getElementById("anim-speed-switcher").addEventListener("change", (e) => {
+      document.documentElement.style.setProperty("--anim-speed", e.target.value);
+    });
+
+    // 2. Modales y pestañas
+    const settingsModal = document.getElementById("modal-settings");
+    const alertModal = document.getElementById("modal-no-tests");
+    const pauseModal = document.getElementById("modal-pause");
+
+    const drawer = document.getElementById("mobile-drawer");
+    const backdrop = document.getElementById("drawer-backdrop");
+    const closeDrawer = () => { drawer.classList.add("is-hidden"); backdrop.classList.add("is-hidden"); };
+    document.getElementById("btn-drawer").onclick = () => { drawer.classList.remove("is-hidden"); backdrop.classList.remove("is-hidden"); };
+    document.getElementById("btn-close-drawer").onclick = closeDrawer;
+    backdrop.onclick = closeDrawer;
+
+    const openSettings = () => { closeDrawer(); settingsModal.classList.remove("is-hidden"); };
+    document.getElementById("btn-open-settings").onclick = openSettings;
+    document.getElementById("btn-open-settings-mobile").onclick = openSettings;
+    document.getElementById("btn-open-settings-drawer").onclick = openSettings;
+    ["btn-close-settings", "btn-cancel-settings", "btn-save-settings"].forEach((id) => {
+      document.getElementById(id).onclick = () => settingsModal.classList.add("is-hidden");
+    });
+
+    document.getElementById("btn-empty-alert").onclick = () => alertModal.classList.remove("is-hidden");
+    ["btn-close-alert", "btn-go-import"].forEach((id) => {
+      document.getElementById(id).onclick = () => alertModal.classList.add("is-hidden");
+    });
+
+    document.getElementById("btn-open-pause").onclick = () => pauseModal.classList.remove("is-hidden");
+    document.getElementById("btn-resume-battle").onclick = () => pauseModal.classList.add("is-hidden");
+    document.getElementById("btn-surrender-battle").onclick = () => pauseModal.classList.add("is-hidden");
+
+    document.querySelectorAll("[data-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-tab]").forEach((b) => b.classList.remove("tab-btn--active"));
+        btn.classList.add("tab-btn--active");
+        ["panel-sound", "panel-battle", "panel-aspect"].forEach((pid) => {
+          document.getElementById(pid).classList.toggle("is-hidden", pid !== btn.dataset.tab);
+        });
+      });
+    });
+
+    // 3. Biblioteca: Vistas (Cuadrícula, Lista, Compacta) y Tamaños (Chica, Mediana, Grande)
+    const lib = document.getElementById("library-container");
+    let currentView = "grid";
+    let currentSize = "md";
+
+    function updateLibraryClasses() {
+      lib.className = "";
+      if (currentView === "grid") {
+        lib.classList.add("grid-cards");
+        if (currentSize !== "md") lib.classList.add(`grid-cards--${currentSize}`);
+      } else {
+        lib.classList.add(`library-list--view-${currentView}`);
+        if (currentSize !== "md") lib.classList.add(`size-${currentSize}`);
+      }
+
+      document.querySelectorAll("[data-lib-view]").forEach((b) => {
+        b.classList.toggle("btn--active-filter", b.dataset.libView === currentView);
+      });
+      document.querySelectorAll("[data-lib-size]").forEach((b) => {
+        b.classList.toggle("btn--active-filter", b.dataset.libSize === currentSize);
+      });
+    }
+
+    document.querySelectorAll("[data-lib-view]").forEach((b) => {
+      b.addEventListener("click", () => { currentView = b.dataset.libView; updateLibraryClasses(); });
+    });
+    document.querySelectorAll("[data-lib-size]").forEach((b) => {
+      b.addEventListener("click", () => { currentSize = b.dataset.libSize; updateLibraryClasses(); });
+    });
+    updateLibraryClasses();
+
+    // 4. Cronómetro + castigo tras 3s (-0.01% HP/s)
+    let penaltyActive = false;
+    let playerHp = 100;
+    let remainingSec = 15;
+    let penaltyInterval = null;
+    const chronoBadge = document.getElementById("chrono-badge");
+    const chronoTime = document.getElementById("chrono-time");
+    const chronoPenaltyTag = document.getElementById("chrono-penalty-tag");
+    const playerHpText = document.getElementById("player-hp-text");
+    const playerHpFill = document.getElementById("player-hp-fill");
+    const battleTimerFill = document.getElementById("battle-timer-fill");
+
+    document.getElementById("btn-toggle-penalty").addEventListener("click", () => {
+      penaltyActive = !penaltyActive;
+      chronoBadge.classList.toggle("chronometer-badge--penalty", penaltyActive);
+      chronoPenaltyTag.classList.toggle("is-hidden", !penaltyActive);
+      battleTimerFill.classList.toggle("timer-bar__fill--penalty", penaltyActive);
+
+      if (penaltyInterval) clearInterval(penaltyInterval);
+      if (penaltyActive) {
+        penaltyInterval = setInterval(() => {
+          playerHp = Math.max(0, +(playerHp - 0.01).toFixed(2));
+          remainingSec = Math.max(0, remainingSec - 1);
+          playerHpText.textContent = `${playerHp.toFixed(2)} / 100`;
+          playerHpFill.style.width = `${playerHp}%`;
+          chronoTime.textContent = `${remainingSec}s`;
+          battleTimerFill.style.width = `${Math.max(5, (remainingSec / 20) * 100)}%`;
+        }, 1000);
+      }
+    });
+
+    // 5. Regla de daño 8-6-4 + Power-Up a los 10 aciertos
+    let streak = 8;
+    const relationSelect = document.getElementById("class-relation");
+    const streakMeter = document.getElementById("streak-meter");
+    const streakLabel = document.getElementById("streak-label");
+    const streakDots = document.getElementById("streak-dots");
+    const damagePreview = document.getElementById("damage-preview");
+
+    function computeAttackDamage(relation, currentStreak) {
+      const baseMap = { advantage: 8, neutral: 6, disadvantage: 4 };
+      const base = baseMap[relation] ?? 6;
+      const powerUpActive = currentStreak >= 10;
+      const bonus = powerUpActive ? 3 : 0;
+      return { base, bonus, total: base + bonus, powerUpActive };
+    }
+
+    function renderCombatState() {
+      const dmg = computeAttackDamage(relationSelect.value, streak);
+      streakMeter.classList.toggle("streak-meter--powerup", dmg.powerUpActive);
+      streakLabel.textContent = dmg.powerUpActive
+        ? `🌟 POWER-UP ACTIVO (${streak})`
+        : `⚡ Racha: ${streak}/10`;
+
+      streakDots.innerHTML = "";
+      for (let i = 1; i <= 10; i++) {
+        const dot = document.createElement("span");
+        dot.className = "streak-meter__dot" + (i <= Math.min(10, streak) ? " is-filled" : "");
+        streakDots.appendChild(dot);
+      }
+
+      damagePreview.textContent = dmg.powerUpActive
+        ? `Daño actual: ${dmg.total} (${dmg.base} + ${dmg.bonus} Power-Up)`
+        : `Daño actual: ${dmg.total}`;
+    }
+
+    relationSelect.addEventListener("change", renderCombatState);
+    document.getElementById("btn-add-streak").addEventListener("click", () => { streak += 1; renderCombatState(); });
+    document.getElementById("btn-reset-streak").addEventListener("click", () => { streak = 0; renderCombatState(); });
+    renderCombatState();
+
+    // 6. Kaplay en Tarjeta de Estudio (volteo + onda + partículas) y Pendientes Hoy
+    const demoCard = document.getElementById("demo-flashcard");
+    const cardBox = document.getElementById("kaplay-flashcard-box");
+    const cardCanvas = document.getElementById("kaplay-flashcard-canvas");
+    let triggerCardFx = () => {};
+
+    if (typeof kaplay === "function") {
+      const kCard = kaplay({
+        canvas: cardCanvas,
+        width: Math.max(300, cardBox.clientWidth || 640),
+        height: 310,
+        background: [0, 0, 0],
+        backgroundColor: [0, 0, 0],
+        global: false,
+        crisp: true,
+      });
+
+      kCard.onUpdate(() => {
+        if (kCard.rand() < 0.24) {
+          kCard.add([
+            kCard.rect(4, 4),
+            kCard.pos(kCard.rand(20, kCard.width() - 20), kCard.rand(20, kCard.height() - 20)),
+            kCard.anchor("center"),
+            kCard.color(201, 164, 92),
+            kCard.opacity(0.75),
+            kCard.move(kCard.UP, kCard.rand(18, 42)),
+            kCard.lifespan(0.75, { fade: 0.4 }),
+          ]);
+        }
+      });
+
+      triggerCardFx = (tint = [245, 196, 98]) => {
+        const cx = kCard.width() / 2;
+        const cy = kCard.height() / 2;
+        const ring = kCard.add([
+          kCard.circle(18),
+          kCard.pos(cx, cy),
+          kCard.anchor("center"),
+          kCard.outline(3, kCard.color(tint[0], tint[1], tint[2])),
+          kCard.opacity(0.85),
+          kCard.lifespan(0.45, { fade: 0.35 }),
+        ]);
+        ring.onUpdate(() => { ring.radius += 260 * kCard.dt(); });
+
+        for (let i = 0; i < 20; i++) {
+          const angle = (Math.PI * 2 * i) / 20;
+          const speed = kCard.rand(90, 220);
+          kCard.add([
+            kCard.circle(kCard.rand(3, 6)),
+            kCard.pos(cx, cy),
+            kCard.anchor("center"),
+            kCard.color(tint[0], tint[1], tint[2]),
+            kCard.opacity(1),
+            kCard.move(kCard.vec2(Math.cos(angle) * speed, Math.sin(angle) * speed)),
+            kCard.lifespan(0.55, { fade: 0.35 }),
+          ]);
+        }
+      };
+
+      const pendingWrap = document.getElementById("pending-pill-wrap");
+      const pendingCanvas = document.getElementById("pending-pill-canvas");
+      const kPending = kaplay({
+        canvas: pendingCanvas,
+        width: Math.max(150, pendingWrap.offsetWidth + 24),
+        height: Math.max(40, pendingWrap.offsetHeight + 16),
+        background: [0, 0, 0],
+        backgroundColor: [0, 0, 0],
+        global: false,
+        crisp: true,
+      });
+
+      kPending.loop(1.6, () => {
+        const cx = kPending.width() / 2;
+        const cy = kPending.height() / 2;
+        for (let i = 0; i < 8; i++) {
+          const angle = (Math.PI * 2 * i) / 8;
+          kPending.add([
+            kPending.rect(3, 3),
+            kPending.pos(cx + Math.cos(angle) * 28, cy + Math.sin(angle) * 10),
+            kPending.anchor("center"),
+            kPending.color(253, 224, 71),
+            kPending.opacity(0.9),
+            kPending.move(kPending.vec2(Math.cos(angle) * 24, Math.sin(angle) * 14)),
+            kPending.lifespan(0.55, { fade: 0.35 }),
+          ]);
+        }
+      });
+    }
+
+    cardBox.addEventListener("click", (e) => {
+      if (e.target.closest("[data-srs]")) return;
+      demoCard.classList.toggle("is-flipped");
+      triggerCardFx([245, 196, 98]);
+    });
+
+    document.querySelectorAll("[data-srs]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const map = { unknown: [239, 68, 68], hard: [168, 85, 247], easy: [74, 222, 128] };
+        triggerCardFx(map[btn.dataset.srs] || [245, 196, 98]);
+        setTimeout(() => demoCard.classList.remove("is-flipped"), 320);
+      });
+    });
+
+    // Navegación suave
+    document.querySelectorAll("[data-jump]").forEach((b) => {
+      b.onclick = () => { closeDrawer(); document.querySelector(b.dataset.jump)?.scrollIntoView({ behavior: "smooth" }); };
+    });
+  </script>
+</body>
+</html>

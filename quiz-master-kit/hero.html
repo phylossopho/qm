@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- Ruta: hero.html -->
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz Master</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./css/01-settings/_variables.css" />
+  <link rel="stylesheet" href="./css/01-settings/_themes.css" />
+  <link rel="stylesheet" href="./css/pages/hero.css" />
+</head>
+<body class="is-hero-page" data-theme="dark">
+  <!-- Header y footer presentes en el DOM pero ocultos en la Hero Page -->
+  <header class="app-header">Quiz Master</header>
+
+  <div class="hero-page" id="hero-screen" role="button" tabindex="0" aria-label="toca para empezar">
+    <main class="hero-stage">
+      <div class="hero-logo-box">
+        <img
+          src="./assets/images/quizmaster.webp"
+          alt="Logo Quiz Master"
+          class="hero-logo-img"
+        />
+      </div>
+
+      <p class="hero-start-prompt">toca para empezar</p>
+      
+    </main>
+  </div>
+
+  <footer class="app-footer">Quiz Master</footer>
+
+  <script>
+    const heroPage = document.getElementById("hero-screen");
+
+    const savedTheme = localStorage.getItem("quizmaster_theme");
+    if (savedTheme && ["dark", "dark-hc", "light", "light-hc"].includes(savedTheme)) {
+      document.body.setAttribute("data-theme", savedTheme);
+    }
+
+    function enterApp() {
+      document.body.classList.remove("is-hero-page");
+      window.dispatchEvent(new CustomEvent("quizmaster:hero-start", {
+        detail: { theme: document.body.getAttribute("data-theme") }
+      }));
+    }
+
+    heroPage.addEventListener("click", enterApp);
+    window.addEventListener("keydown", (e) => {
+      if (["Shift", "Control", "Alt", "Meta"].includes(e.key)) return;
+      enterApp();
+    });
+  </script>
+</body>
+</html>
